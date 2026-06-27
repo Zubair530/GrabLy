@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrabLy — personal offline video player</title>
+<meta name="description" content="GrabLy is a free, personal proof-of-concept Android app for saving videos to watch offline when streaming isn't practical.">
+<style>
+  :root{
+    --coral:#C62828; --coral-dark:#8E0000; --teal:#00897B; --amber:#F9A825;
+    --bg:#FFF8F6; --surface:#FFFFFF; --ink:#231918; --muted:#534340; --line:#F0D9D4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  a{color:var(--coral)}
+
+  /* Hero */
+  .hero{background:linear-gradient(150deg,var(--coral) 0%,var(--coral-dark) 100%);color:#fff;
+    text-align:center;padding:64px 20px 72px}
+  .mark{width:72px;height:72px;margin:0 auto 18px;display:block}
+  .hero h1{font-size:2.6rem;letter-spacing:-.02em;margin-bottom:10px}
+  .hero p{font-size:1.15rem;opacity:.92;max-width:30em;margin:0 auto}
+
+  /* Download button */
+  .cta{margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--coral);
+    font-weight:700;font-size:1.1rem;padding:16px 30px;border-radius:14px;text-decoration:none;
+    box-shadow:0 10px 30px rgba(0,0,0,.22);transition:transform .12s ease,box-shadow .12s ease}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.28)}
+  .btn svg{width:22px;height:22px}
+  .sub{display:block;margin-top:14px;font-size:.92rem;opacity:.85}
+  .sub a{color:#fff;text-decoration:underline}
+
+  /* Sections */
+  section{padding:48px 0}
+  h2{font-size:1.5rem;margin-bottom:20px;letter-spacing:-.01em}
+  .steps{display:grid;gap:16px}
+  .step{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:18px 20px}
+  .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;
+    font-weight:700;display:flex;align-items:center;justify-content:center}
+  .step b{display:block;margin-bottom:2px}
+  .step small{color:var(--muted)}
+
+  .note{background:#FFF3E0;border-left:4px solid var(--amber);border-radius:10px;
+    padding:14px 18px;margin-top:18px;color:#5a4500;font-size:.95rem}
+
+  /* Disclaimer */
+  .policy{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 24px}
+  .policy h3{color:var(--coral);font-size:1.02rem;margin:22px 0 4px}
+  .policy p{color:var(--muted);margin-bottom:2px}
+  .policy .lead{color:var(--ink);margin:18px 0}
+
+  footer{text-align:center;color:var(--muted);font-size:.88rem;padding:36px 20px 56px;border-top:1px solid var(--line)}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 3v11m0 0l-4.2-4.2M12 14l4.2-4.2" stroke="#fff" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5 18.5h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <h1>GrabLy</h1>
+    <p>Save videos to watch offline — for slow, capped, or no-signal days. A free, personal player the download just feeds.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/Zubair530/GrabLy/releases/latest/download/app-arm64-v8a-release.apk">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3v11m0 0l-4.2-4.2M12 14l4.2-4.2" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5 18.5h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        Download for Android
+      </a>
+      <span class="sub">Free · no ads · no account ·
+        <a href="https://github.com/Zubair530/GrabLy/releases/latest">other versions</a>
+      </span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>Installing in 3 steps</h2>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div>
+          <b>Tap “Download for Android”.</b>
+          <small>It saves an <code>.apk</code> file — the Android app package. Open it from the notification or your Downloads.</small>
+        </div></div>
+        <div class="step"><div class="num">2</div><div>
+          <b>Allow installing from this source.</b>
+          <small>Because GrabLy isn’t from the Play Store, Android asks once for permission. Tap <b>Settings → Allow</b>, then go back.</small>
+        </div></div>
+        <div class="step"><div class="num">3</div><div>
+          <b>Install &amp; open.</b>
+          <small>That’s it. Paste or share a video link, pick a quality, and it downloads into your offline library.</small>
+        </div></div>
+      </div>
+      <div class="note">
+        Phones made in the last several years all use the <b>arm64</b> build above. If it won’t install,
+        grab <a href="https://github.com/Zubair530/GrabLy/releases/latest">another build</a> (e.g. <code>armeabi-v7a</code> for older devices).
+      </div>
+    </section>
+
+    <section>
+      <h2>About &amp; Terms of Use</h2>
+      <div class="policy">
+        <p class="lead">GrabLy is a free, personal, non-commercial <b>proof-of-concept</b> app. It was built for
+          offline viewing in situations where streaming isn’t practical — slow, capped, or unreliable
+          internet, or content you want available without a connection.</p>
+
+        <h3>Not affiliated.</h3>
+        <p>GrabLy is an independent personal project. It is not affiliated with, endorsed by, or connected
+          to YouTube, Google, or any content provider. “YouTube” and other names belong to their respective owners.</p>
+
+        <h3>Your responsibility.</h3>
+        <p>You are responsible for how you use GrabLy and for complying with YouTube’s Terms of Service, the
+          rights of content creators, and the copyright laws of your country. Download only content you own,
+          have permission to download, or are otherwise legally entitled to save for personal offline use.
+          Don’t use GrabLy to redistribute, sell, or publicly share downloaded content.</p>
+
+        <h3>Not for app stores, by design.</h3>
+        <p>Downloading YouTube content violates Google Play policy and YouTube’s Terms of Service, so GrabLy
+          is distributed for personal sideload use only.</p>
+
+        <h3>Privacy.</h3>
+        <p>No accounts, no analytics, no tracking. Downloads are saved locally on your device and are never
+          uploaded anywhere.</p>
+
+        <h3>No warranty.</h3>
+        <p>GrabLy is provided “as is,” with no guarantees. It depends on third-party tools (yt-dlp) that can
+          break without notice as services change. Use it at your own risk.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    A personal project · <a href="https://github.com/Zubair530/GrabLy/releases">releases on GitHub</a>
+  </footer>
+
+</body>
+</html>
